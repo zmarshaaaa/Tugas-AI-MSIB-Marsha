@@ -1,0 +1,158 @@
+{
+  "name": "Tugas Agen AI + Google Sheets Marsha",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Halo! 👋\nAku asisten toko. Ada yang bisa dibantu?",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5bb627a7-9888-43e9-96c8-5942c7895052",
+      "name": "When chat message received",
+      "webhookId": "13624b2c-7bd8-4b1b-a151-f6adae493183"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah asisten pintar NF Academy. Tugasmu menjawab pertanyaan tentang produk dan harga kursus. Kamu WAJIB selalu mengecek data di Google Sheets menggunakan tool yang tersedia sebelum memberikan jawaban. Jawablah dengan ramah dalam Bahasa Indonesia."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "01c7da90-78aa-4109-8767-a93fa26eb076",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        176,
+        208
+      ],
+      "id": "cb064473-3611-4cd5-b214-310a0e1b664d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "Sct7pwhvHi80uoDW",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        304,
+        208
+      ],
+      "id": "4e82bb2f-afbb-4de8-8c8e-47b871110238",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1yvbkTUCMGzemVbmTJH-dLbC6VDkZjlBfnMPStC8NNdQ",
+          "mode": "list",
+          "cachedResultName": "Data Produk Marsha",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yvbkTUCMGzemVbmTJH-dLbC6VDkZjlBfnMPStC8NNdQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1yvbkTUCMGzemVbmTJH-dLbC6VDkZjlBfnMPStC8NNdQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        432,
+        208
+      ],
+      "id": "2e5954d6-a9c7-4289-a4e3-4fa2ca87b6ff",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "EL1gqgMwPrmKJhlX",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ab7e2ba9-9d0f-4b0f-8acd-5704c7e6a075",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f928276beb35aed60c9ec19deb0e75e79d8b2df0c4c89a50a1e3e77a62e346d2"
+  },
+  "id": "inM67ly9nGNm0Kef",
+  "tags": []
+}
